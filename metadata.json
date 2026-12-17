@@ -1,0 +1,6 @@
+{
+  "name": "CodeForge",
+  "description": "Bilingual (Arabic RTL / English LTR) interactive coding and tech learning platform covering HTML, CSS, JavaScript, PHP, Figma, Terminal, and Termux with live code sandboxes, Terminal simulator, AI video walkthroughs, AI tutor, progress tracking, badges, and PDF certificates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Learner account profile, language/theme preferences, XP, daily AI quota tracking, and RBAC role.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Display name shown on profile and certificates" },
+        "email": { "type": "string", "description": "Verified account email" },
+        "preferredLanguage": { "type": "string", "enum": ["ar", "en"], "description": "UI language preference" },
+        "darkTheme": { "type": "boolean", "description": "Whether dark mode is enabled" },
+        "xp": { "type": "integer", "description": "Accumulated experience points" },
+        "streakDays": { "type": "integer", "description": "Active learning streak in days" },
+        "aiUsageDate": { "type": "string", "description": "UTC date string YYYY-MM-DD for daily AI quota" },
+        "aiUsageCount": { "type": "integer", "description": "Number of AI requests used on aiUsageDate" },
+        "dailyAiLimit": { "type": "integer", "description": "Maximum AI requests allowed per day" },
+        "role": { "type": "string", "enum": ["student", "admin"], "description": "User role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "displayName", "email", "preferredLanguage", "darkTheme", "xp", "streakDays", "aiUsageDate", "aiUsageCount", "dailyAiLimit", "role", "createdAt", "updatedAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "User progress, bookmark state, quiz score, and saved sandbox code for a specific lesson.",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string", "description": "Lesson identifier" },
+        "sectionId": { "type": "string", "description": "Curriculum track identifier" },
+        "levelId": { "type": "string", "enum": ["beginner", "intermediate", "advanced"], "description": "Level identifier" },
+        "completed": { "type": "boolean", "description": "Whether lesson is completed" },
+        "bookmarked": { "type": "boolean", "description": "Whether lesson is bookmarked" },
+        "quizScore": { "type": "integer", "description": "Best quiz score achieved" },
+        "quizTotal": { "type": "integer", "description": "Total quiz questions" },
+        "savedCode": { "type": "string", "description": "Saved user code from interactive sandbox" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["lessonId", "sectionId", "levelId", "completed", "bookmarked", "quizScore", "quizTotal", "createdAt", "updatedAt"]
+    },
+    "UserBadge": {
+      "title": "UserBadge",
+      "description": "Achievement badge unlocked by completing milestones.",
+      "type": "object",
+      "properties": {
+        "badgeId": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "descriptionAr": { "type": "string" },
+        "descriptionEn": { "type": "string" },
+        "sectionId": { "type": "string" },
+        "earnedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["badgeId", "titleAr", "titleEn", "descriptionAr", "descriptionEn", "sectionId", "earnedAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Bilingual completion certificate issued for completing a level or full track.",
+      "type": "object",
+      "properties": {
+        "certId": { "type": "string" },
+        "userId": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "sectionId": { "type": "string" },
+        "levelId": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "verificationCode": { "type": "string" },
+        "issuedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["certId", "userId", "recipientName", "sectionId", "levelId", "titleAr", "titleEn", "verificationCode", "issuedAt"]
+    },
+    "AiVideoScript": {
+      "title": "AiVideoScript",
+      "description": "Gemini-generated bilingual animated walkthrough script cached per user and lesson.",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "steps": { "type": "array", "description": "List of animated frame steps with narration and terminal/code lines" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lessonId", "titleAr", "titleEn", "steps", "createdAt", "updatedAt"]
+    },
+    "CustomLesson": {
+      "title": "CustomLesson",
+      "description": "Admin-managed supplemental bilingual lesson published to learners.",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string" },
+        "sectionId": { "type": "string" },
+        "levelId": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "summaryAr": { "type": "string" },
+        "summaryEn": { "type": "string" },
+        "contentAr": { "type": "string" },
+        "contentEn": { "type": "string" },
+        "starterCode": { "type": "string" },
+        "terminalCommand": { "type": "string" },
+        "terminalOutput": { "type": "string" },
+        "published": { "type": "boolean" },
+        "authorUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lessonId", "sectionId", "levelId", "titleAr", "titleEn", "summaryAr", "summaryEn", "contentAr", "contentEn", "starterCode", "terminalCommand", "terminalOutput", "published", "authorUid", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator access marker.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, settings, XP, and daily AI usage quota."
+    },
+    "/users/{userId}/progress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Per-lesson completion, bookmark, quiz score, and sandbox code."
+    },
+    "/users/{userId}/badges/{badgeId}": {
+      "schema": { "$ref": "#/entities/UserBadge" },
+      "description": "Unlocked badges for the user."
+    },
+    "/users/{userId}/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Issued bilingual PDF certificates."
+    },
+    "/users/{userId}/ai_videos/{lessonId}": {
+      "schema": { "$ref": "#/entities/AiVideoScript" },
+      "description": "Cached AI animated video walkthrough scripts."
+    },
+    "/custom_lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/CustomLesson" },
+      "description": "Admin-managed bilingual lessons."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin allowlist records."
+    }
+  }
+}
